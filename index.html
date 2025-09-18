@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de Memoria - Personajes Bíblicos</title>
+
+    <meta name="description" content="Juego de memoria interactivo con personajes bíblicos. 5 niveles de dificultad para toda la familia." />
+    <meta name="author" content="Dualite Alpha" />
+
+    <meta property="og:title" content="Juego de Memoria - Personajes Bíblicos" />
+    <meta property="og:description" content="Juego de memoria interactivo con personajes bíblicos. 5 niveles de dificultad para toda la familia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://ibb.co/67X3xfSV" />
+    <meta property="og:image:alt" content="Juego de memoria con personajes bíblicos" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Juego de Memoria - Personajes Bíblicos" />
+    <meta name="twitter:description" content="Juego de memoria interactivo con personajes bíblicos. 5 niveles de dificultad para toda la familia." />
+    <meta name="twitter:site" content="@dualitedev" />
+    <meta name="twitter:image" content="https://ibb.co/67X3xfSV" />
+
+    <link rel="canonical" href="https://alpha.dualite.dev" />
+
+     <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "AlphaProject",
+      "url": "https://alpha.dualite.dev",
+      "description": "Dualite Alpha Generated Project",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dualite Alpha"
+      }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="game-header">
+        <h1>🎮 Juego de Memoria Bíblica</h1>
+        <p>Encuentra las parejas de personajes bíblicos</p>
+      </header>
+
+      <div class="game-container">
+        <!-- Pantalla de inicio -->
+        <div id="start-screen" class="screen active">
+          <div class="level-selection">
+            <h2>Selecciona tu nivel</h2>
+            <div class="levels-grid">
+              <button class="level-btn" data-level="1">
+                <span class="level-number">1</span>
+                <span class="level-name">Principiante</span>
+                <span class="level-desc">6 cartas (3 pares)</span>
+              </button>
+              <button class="level-btn" data-level="2">
+                <span class="level-number">2</span>
+                <span class="level-name">Fácil</span>
+                <span class="level-desc">8 cartas (4 pares)</span>
+              </button>
+              <button class="level-btn" data-level="3">
+                <span class="level-number">3</span>
+                <span class="level-name">Intermedio</span>
+                <span class="level-desc">12 cartas (6 pares)</span>
+              </button>
+              <button class="level-btn" data-level="4">
+                <span class="level-number">4</span>
+                <span class="level-name">Avanzado</span>
+                <span class="level-desc">16 cartas (8 pares)</span>
+              </button>
+              <button class="level-btn" data-level="5">
+                <span class="level-number">5</span>
+                <span class="level-name">Experto</span>
+                <span class="level-desc">20 cartas (10 pares)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="game-screen" class="screen">
+          <div class="game-info">
+            <div class="info-item">
+              <span class="label">Nivel:</span>
+              <span id="current-level">1</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Intentos:</span>
+              <span id="attempts">0</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Pares encontrados:</span>
+              <span id="pairs-found">0</span> / <span id="total-pairs">0</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Tiempo:</span>
+              <span id="timer">00:00</span>
+            </div>
+          </div>
+
+          <div id="game-board" class="game-board">
+            <!-- Las cartas se generarán dinámicamente -->
+          </div>
+
+          <div class="game-controls">
+            <button id="restart-btn" class="control-btn">🔄 Reiniciar</button>
+            <button id="back-to-menu-btn" class="control-btn">🏠 Menú</button>
+          </div>
+        </div>
+
+        <!-- Pantalla de victoria -->
+        <div id="victory-screen" class="screen">
+          <div class="victory-content">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el nivel <span id="completed-level"></span></p>
+            <div class="victory-stats">
+              <div class="stat">
+                <span class="stat-label">Tiempo:</span>
+                <span id="final-time"></span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Intentos:</span>
+                <span id="final-attempts"></span>
+              </div>
+            </div>
+            <div class="victory-actions">
+              <button id="next-level-btn" class="action-btn primary">Siguiente Nivel</button>
+              <button id="replay-level-btn" class="action-btn">Repetir Nivel</button>
+              <button id="back-menu-btn" class="action-btn">Menú Principal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
